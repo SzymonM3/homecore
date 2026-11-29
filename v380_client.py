@@ -11,3 +11,10 @@ async def get_status():
         response = await client.get(f"{V380_API_URL}/api/status")
         response.raise_for_status()
         return response.json()
+
+
+async def get_snapshot():
+    async with httpx.AsyncClient(timeout=10.0) as client:
+        response = await client.get(f"{V380_API_URL}/snapshot")
+        response.raise_for_status()
+        return response.content
