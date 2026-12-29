@@ -3,7 +3,7 @@ from fastapi import FastAPI, HTTPException, Response
 from fastapi.responses import StreamingResponse
 from starlette.background import BackgroundTask
 
-from v380_client import get_status, get_snapshot
+from v380_client import get_status, get_snapshot, send_command
 from camera_stream import generate_camera_frames
 
 
@@ -39,6 +39,23 @@ async def get_camera_snapshot():
     try:
         image = await get_snapshot()
         return Response(content=image, media_type="image/jpeg")
+    except httpx.HTTPError:
+        raise HTTPException(
+            status_code=503,
+            detail="Camera decoder is unavailable",
+        )
+
+
+@app.post("/api/camera/command/{command:path}")
+async def camera_command(command: str):
+    try:
+        await send_command(f"/api/{command}")
+        return {"status": "ok", "command": command}
+    except ValueError:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported camera command",
+        )
     except httpx.HTTPError:
         raise HTTPException(
             status_code=503,
