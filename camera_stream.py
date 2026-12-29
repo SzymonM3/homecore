@@ -17,7 +17,7 @@ async def generate_camera_frames():
         "-rtsp_transport", "tcp",
         "-i", RTSP_URL,
         "-map", "0:v:0",
-        "-vf", "setpts=N/(20*TB)",
+        "-vf", "fps=10,setpts=N/(10*TB)",
         "-c:v", "mjpeg",
         "-q:v", "5",
         "-f", "image2pipe",

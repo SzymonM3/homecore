@@ -1,0 +1,491 @@
+
+:root {
+    color-scheme: dark;
+    font-family: Inter, "Segoe UI", sans-serif;
+
+    --background: #0b1120;
+    --surface: #151e30;
+    --surface-hover: #1d2a40;
+    --border: #303e52;
+    --text: #e8edf5;
+    --muted: #91a0b5;
+
+    --accent: #eab308;
+    --accent-hover: #facc15;
+    --accent-soft: rgba(234, 179, 8, 0.13);
+    --accent-border: rgba(234, 179, 8, 0.65);
+
+    --technical: #22d3ee;
+    --success: #22c55e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.topbar {
+    height: 76px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.brand-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+/* =========================================
+   MAIN
+   ========================================= */
+
+main {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 42px 40px;
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+}
+
+.page-heading {
+    margin-bottom: 32px;
+}
+
+.page-heading h1 {
+    margin: 0 0 9px;
+    font-size: 29px;
+    font-weight: 650;
+}
+
+.page-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   MENU GŁÓWNE
+   ========================================= */
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.module-card {
+    min-height: 190px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.module-card:not(.disabled):hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+.module-card.disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.module-icon {
+    font-size: 27px;
+    color: var(--accent);
+}
+
+.module-name {
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.module-description {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.module-status {
+    margin-top: auto;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.module-status.available {
+    color: #86efac;
+    background: #14532d;
+}
+
+.module-status.planned {
+    color: #cbd5e1;
+    background: #334155;
+}
+
+/* =========================================
+   PRZYCISK POWROTU
+   ========================================= */
+
+.back-button {
+    margin-bottom: 22px;
+    padding: 9px 13px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.back-button:hover {
+    background: var(--surface-hover);
+    border-color: var(--technical);
+}
+
+/* =========================================
+   MONITORING — UKŁAD
+   ========================================= */
+
+.camera-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+    align-items: start;
+}
+
+.camera-preview,
+.control-panel {
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.camera-preview {
+    min-width: 0;
+}
+
+.camera-toolbar {
+    min-height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+#camera-status {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* =========================================
+   PODGLĄD KAMERY
+   ========================================= */
+
+.camera-screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #05080e;
+}
+
+#camera-stream {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#camera-placeholder {
+    position: absolute;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+    padding: 16px;
+}
+
+/* =========================================
+   PANEL STEROWANIA
+   ========================================= */
+
+.camera-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.control-panel {
+    padding: 17px;
+}
+
+.control-panel h2 {
+    margin: 0 0 17px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* =========================================
+   PTZ
+   ========================================= */
+
+.ptz-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.ptz-controls button,
+.button-group button {
+    min-width: 42px;
+    min-height: 40px;
+    padding: 8px 12px;
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.ptz-middle {
+    display: flex;
+    gap: 6px;
+}
+
+/* =========================================
+   GRUPY PRZYCISKÓW
+   ========================================= */
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.button-group button {
+    font-size: 12px;
+}
+
+.ptz-controls button,
+.button-group button {
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.button-group button:hover,
+.ptz-controls button:hover {
+    background: #263449;
+    border-color: var(--technical);
+}
+
+/* Aktywne ustawienia */
+
+.button-group button.active {
+    color: #fef3c7;
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    box-shadow:
+        inset 0 0 0 1px rgba(234, 179, 8, 0.12),
+        0 0 12px rgba(234, 179, 8, 0.10);
+}
+
+.button-group button.active:hover {
+    background: rgba(234, 179, 8, 0.22);
+    border-color: var(--accent-hover);
+}
+
+/* =========================================
+   ZAPAMIĘTANE USTAWIENIA
+   ========================================= */
+
+.camera-state-info {
+    padding: 16px;
+    background: #151f30;
+    border: 1px solid #2b3a50;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.camera-state-info strong {
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.camera-state-info span {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSYWNOŚĆ — DESKTOP
+   ========================================= */
+
+@media (min-width: 1100px) {
+    .module-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 851px) {
+    main {
+        padding-top: 24px;
+        padding-bottom: 24px;
+    }
+
+    .page-heading {
+        margin-bottom: 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+
+    .back-button {
+        margin-bottom: 14px;
+    }
+
+    .camera-layout {
+        grid-template-columns:
+            minmax(0, min(calc(177.78vh - 604px), calc(100vw - 420px)))
+            300px;
+        justify-content: center;
+        align-items: start;
+    }
+
+    .camera-screen {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+    }
+}
+
+/* =========================================
+   RESPONSYWNOŚĆ — TABLET
+   ========================================= */
+
+@media (max-width: 850px) {
+    main {
+        padding: 28px 20px;
+    }
+
+    .camera-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .camera-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   RESPONSYWNOŚĆ — TELEFON
+   ========================================= */
+
+@media (max-width: 550px) {
+    .topbar {
+        height: 65px;
+        padding: 0 18px;
+    }
+
+    main {
+        padding: 24px 15px;
+    }
+
+    .module-grid,
+    .camera-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 24px;
+    }
+
+    .camera-screen {
+        min-height: 200px;
+        max-height: none;
+    }
+
+    .camera-state-info {
+        padding: 14px;
+    }
+}

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+
+    <title>HomeCore</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-name">HomeCore</span>
+                <span class="brand-subtitle">Lokalne Smart Home</span>
+            </div>
+
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <span>System online</span>
+            </div>
+        </header>
+
+        <main>
+
+            <!-- MENU GŁÓWNE -->
+
+            <section id="home-view" class="view active">
+
+                <div class="page-heading">
+                    <h1>Panel główny</h1>
+                    <p>Wybierz moduł HomeCore.</p>
+                </div>
+
+                <div class="module-grid">
+
+                    <button class="module-card" data-view="monitoring-view">
+                        <span class="module-icon">◉</span>
+                        <span class="module-name">Monitoring</span>
+                        <span class="module-description">
+                            System kamer i podgląd na żywo
+                        </span>
+                        <span class="module-status available">
+                            Dostępny
+                        </span>
+                    </button>
+
+                    <div class="module-card disabled">
+                        <span class="module-icon">♨</span>
+                        <span class="module-name">Ogrzewanie</span>
+                        <span class="module-description">
+                            Sterowanie systemem grzewczym
+                        </span>
+                        <span class="module-status planned">
+                            Planowany
+                        </span>
+                    </div>
+
+                    <div class="module-card disabled">
+                        <span class="module-icon">▣</span>
+                        <span class="module-name">Brama</span>
+                        <span class="module-description">
+                            Sterowanie bramą garażową
+                        </span>
+                        <span class="module-status planned">
+                            Planowany
+                        </span>
+                    </div>
+
+                    <div class="module-card disabled">
+                        <span class="module-icon">☼</span>
+                        <span class="module-name">Oświetlenie</span>
+                        <span class="module-description">
+                            Sterowanie oświetleniem
+                        </span>
+                        <span class="module-status planned">
+                            Planowany
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MODUŁ MONITORING -->
+
+            <section id="monitoring-view" class="view">
+
+                <div class="page-heading">
+                    <button class="back-button" data-view="home-view">
+                        ← Menu główne
+                    </button>
+
+                    <h1>Monitoring</h1>
+                    <p>System monitoringu i podgląd kamer.</p>
+                </div>
+
+                <div class="camera-layout">
+
+                    <div class="camera-preview">
+                        <div class="camera-toolbar">
+                            <span>Podgląd na żywo</span>
+
+                            <span id="camera-status">Łączenie...</span>
+                        </div>
+
+                        <div class="camera-screen">
+                            <img
+                                id="camera-stream"
+                                alt="Podgląd kamery"
+                            >
+
+                            <div id="camera-placeholder">
+                                Oczekiwanie na strumień kamery
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="camera-controls">
+
+                        <section class="control-panel">
+                            <h2>Sterowanie PTZ</h2>
+
+                            <div class="ptz-controls">
+                                <button data-command="ptz/up">↑</button>
+
+                                <div class="ptz-middle">
+                                    <button data-command="ptz/left">←</button>
+                                    <button data-command="ptz/stop">■</button>
+                                    <button data-command="ptz/right">→</button>
+                                </div>
+
+                                <button data-command="ptz/down">↓</button>
+                            </div>
+                        </section>
+
+                        <section class="control-panel">
+                            <h2>Oświetlenie</h2>
+
+                            <div class="button-group">
+                                <button data-command="light/on">Włącz</button>
+                                <button data-command="light/off">Wyłącz</button>
+                                <button data-command="light/auto">Auto</button>
+                            </div>
+                        </section>
+
+                        <section class="control-panel">
+                            <h2>Ustawienia obrazu</h2>
+
+                            <div class="button-group">
+                                <button data-command="image/color">Kolor</button>
+                                <button data-command="image/bw">B/W</button>
+                                <button data-command="image/auto">Auto</button>
+                                <button data-command="image/flip">Flip</button>
+                            </div>
+                        </section>
+
+                        <div class="camera-state-info">
+                            <strong>Zapamiętane ustawienia</strong>
+                            <span id="camera-state-info">
+                                Ostatnio wysłane polecenia. Rzeczywisty stan kamery nie jest odczytywany.
+                            </span>
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="/static/js/app.js"></script>
+
+</body>
+</html>
