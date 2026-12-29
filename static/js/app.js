@@ -1,4 +1,3 @@
-
 const views = document.querySelectorAll(".view");
 const cameraStream = document.getElementById("camera-stream");
 const cameraPlaceholder = document.getElementById("camera-placeholder");
@@ -196,4 +195,55 @@ document.querySelectorAll(".button-group [data-command]").forEach(button => {
     button.addEventListener("click", () => {
         sendCameraCommand(button.dataset.command);
     });
+});
+
+// Pobieranie zrzutu ekranu z kamery.
+
+const snapshotButton = document.getElementById("camera-snapshot-button");
+
+snapshotButton.addEventListener("click", async () => {
+    const originalText = snapshotButton.textContent;
+
+    snapshotButton.disabled = true;
+    snapshotButton.textContent = "Pobieranie...";
+
+    try {
+        const response = await fetch("/api/camera/snapshot");
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const blob = await response.blob();
+
+        if (blob.size === 0) {
+            throw new Error("Empty snapshot");
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        const timestamp = new Date()
+            .toISOString()
+            .replace(/[:.]/g, "-");
+
+        link.href = url;
+        link.download = `homecore-snapshot-${timestamp}.jpg`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        // Zwolnienie zasobu po rozpoczęciu pobierania.
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 1000);
+
+    } catch (error) {
+        console.error("Snapshot download failed:", error);
+        alert("Nie udało się pobrać zrzutu ekranu z kamery.");
+    } finally {
+        snapshotButton.disabled = false;
+        snapshotButton.textContent = originalText;
+    }
 });

@@ -87,7 +87,6 @@
 
             </section>
 
-
             <!-- MODUŁ MONITORING -->
 
             <section id="monitoring-view" class="view">
@@ -104,8 +103,21 @@
                 <div class="camera-layout">
 
                     <div class="camera-preview">
+
                         <div class="camera-toolbar">
-                            <span>Podgląd na żywo</span>
+                            <div class="camera-toolbar-actions">
+                                <span>Podgląd na żywo</span>
+
+                                <span class="toolbar-separator">|</span>
+
+                                <button
+                                    id="camera-snapshot-button"
+                                    type="button"
+                                    class="snapshot-button"
+                                >
+                                    Pobierz zrzut ekranu
+                                </button>
+                            </div>
 
                             <span id="camera-status">Łączenie...</span>
                         </div>
@@ -120,6 +132,7 @@
                                 Oczekiwanie na strumień kamery
                             </div>
                         </div>
+
                     </div>
 
                     <aside class="camera-controls">
