@@ -247,3 +247,140 @@ snapshotButton.addEventListener("click", async () => {
         snapshotButton.textContent = originalText;
     }
 });
+
+
+// Zoom cyfrowy obrazu kamery.
+
+const zoomInButton = document.getElementById("camera-zoom-in");
+const zoomOutButton = document.getElementById("camera-zoom-out");
+const zoomResetButton = document.getElementById("camera-zoom-reset");
+const zoomLevel = document.getElementById("camera-zoom-level");
+const cameraScreen = document.querySelector(".camera-screen");
+
+let cameraZoom = 1;
+let cameraPanX = 0;
+let cameraPanY = 0;
+
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 4;
+const ZOOM_STEP = 0.25;
+
+function updateCameraZoom() {
+    cameraStream.style.transformOrigin = "center center";
+    cameraStream.style.transform =
+        `translate(${cameraPanX}px, ${cameraPanY}px) scale(${cameraZoom})`;
+
+    zoomLevel.textContent =
+        `${cameraZoom.toFixed(2).replace(/0+$/, "").replace(/\.$/, "")}×`;
+
+    zoomOutButton.disabled = cameraZoom <= ZOOM_MIN;
+    zoomInButton.disabled = cameraZoom >= ZOOM_MAX;
+
+    cameraStream.style.cursor = cameraZoom > 1 ? "grab" : "default";
+}
+
+function setCameraZoom(value) {
+    cameraZoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, value));
+
+    if (cameraZoom === ZOOM_MIN) {
+        cameraPanX = 0;
+        cameraPanY = 0;
+    }
+
+    updateCameraZoom();
+}
+
+zoomInButton.addEventListener("click", () => {
+    setCameraZoom(cameraZoom + ZOOM_STEP);
+});
+
+zoomOutButton.addEventListener("click", () => {
+    setCameraZoom(cameraZoom - ZOOM_STEP);
+});
+
+zoomResetButton.addEventListener("click", () => {
+    setCameraZoom(1);
+});
+
+
+let cameraDragging = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragInitialPanX = 0;
+let dragInitialPanY = 0;
+
+function clampCameraPan() {
+    const imageWidth = cameraStream.naturalWidth;
+    const imageHeight = cameraStream.naturalHeight;
+
+    if (!imageWidth || !imageHeight) {
+        cameraPanX = 0;
+        cameraPanY = 0;
+        return;
+    }
+
+    const containerWidth = cameraScreen.clientWidth;
+    const containerHeight = cameraScreen.clientHeight;
+
+    const fitScale = Math.min(
+        containerWidth / imageWidth,
+        containerHeight / imageHeight
+    );
+
+    const displayedWidth = imageWidth * fitScale * cameraZoom;
+    const displayedHeight = imageHeight * fitScale * cameraZoom;
+
+    const maxPanX = Math.max(0, (displayedWidth - containerWidth) / 2);
+    const maxPanY = Math.max(0, (displayedHeight - containerHeight) / 2);
+
+    cameraPanX = Math.max(-maxPanX, Math.min(maxPanX, cameraPanX));
+    cameraPanY = Math.max(-maxPanY, Math.min(maxPanY, cameraPanY));
+}
+
+cameraScreen.addEventListener("pointerdown", event => {
+    if (cameraZoom <= 1 || !cameraStream.naturalWidth) {
+        return;
+    }
+
+    cameraDragging = true;
+    dragStartX = event.clientX;
+    dragStartY = event.clientY;
+    dragInitialPanX = cameraPanX;
+    dragInitialPanY = cameraPanY;
+
+    cameraScreen.setPointerCapture(event.pointerId);
+    cameraScreen.style.cursor = "grabbing";
+    event.preventDefault();
+});
+
+cameraScreen.addEventListener("pointermove", event => {
+    if (!cameraDragging) {
+        return;
+    }
+
+    cameraPanX = dragInitialPanX + event.clientX - dragStartX;
+    cameraPanY = dragInitialPanY + event.clientY - dragStartY;
+
+    clampCameraPan();
+    updateCameraZoom();
+});
+
+function stopCameraDragging(event) {
+    if (!cameraDragging) {
+        return;
+    }
+
+    cameraDragging = false;
+    cameraScreen.style.cursor = cameraZoom > 1 ? "grab" : "default";
+
+    if (cameraScreen.hasPointerCapture(event.pointerId)) {
+        cameraScreen.releasePointerCapture(event.pointerId);
+    }
+}
+
+cameraScreen.addEventListener("pointerup", stopCameraDragging);
+cameraScreen.addEventListener("pointercancel", stopCameraDragging);
+cameraScreen.addEventListener("lostpointercapture", () => {
+    cameraDragging = false;
+    cameraScreen.style.cursor = cameraZoom > 1 ? "grab" : "default";
+});

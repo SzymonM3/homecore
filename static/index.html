@@ -154,6 +154,38 @@
                         </section>
 
                         <section class="control-panel">
+                            <h2>Zoom cyfrowy</h2>
+
+                            <div class="zoom-controls">
+                                <button
+                                    id="camera-zoom-out"
+                                    type="button"
+                                    aria-label="Oddal obraz"
+                                >
+                                    −
+                                </button>
+
+                                <span id="camera-zoom-level">1.0×</span>
+
+                                <button
+                                    id="camera-zoom-in"
+                                    type="button"
+                                    aria-label="Przybliż obraz"
+                                >
+                                    +
+                                </button>
+
+                                <button
+                                    id="camera-zoom-reset"
+                                    type="button"
+                                    aria-label="Resetuj zoom"
+                                >
+                                    1:1
+                                </button>
+                            </div>
+                        </section>
+                        
+                        <section class="control-panel">
                             <h2>Oświetlenie</h2>
 
                             <div class="button-group">
@@ -175,7 +207,6 @@
                         </section>
 
                         <div class="camera-state-info">
-                            <strong>Zapamiętane ustawienia</strong>
                             <span id="camera-state-info">
                                 Ostatnio wysłane polecenia. Rzeczywisty stan kamery nie jest odczytywany.
                             </span>
